@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f9f9f9;
+    }
+
+    form {
+      background: #fff;
+      padding: 30px 25px;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0 20px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    input[type="submit"] {
+      width: 100%;
+      padding: 12px;
+      background-color: #28a745;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #218838;
+    }
+
+    .reload-btn {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .reload-btn:hover {
+      background-color: #0056b3;
+    }
+
+    #captchaError {
+      color: red;
+      display: none;
+      margin-top: -15px;
+      margin-bottom: 15px;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      text-decoration: none;
+      color: #007bff;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <form method="POST" id="captchaForm" action="{% url 'register' %}" >
+    {% csrf_token %}
+    <h2>Register</h2>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+
+    <label>CAPTCHA:</label>
+    <canvas id="captchaCanvas" width="150" height="50"></canvas>
+    <button type="button" class="reload-btn" onclick="generateCaptcha()">⟳ Reload CAPTCHA</button>
+
+    <label for="captchaInput">Enter CAPTCHA:</label>
+    <input type="text" id="captchaInput" required>
+
+    <p id="captchaError">❌ Incorrect CAPTCHA. Please try again.</p>
+
+    <input type="submit" value="Register">
+    <a href="{% url 'login' %}" >Already have an account? Sign In</a>
+  </form>
+
+  <script>
+    let captchaCode = "";
+
+    function generateCaptcha() {
+      const canvas = document.getElementById('captchaCanvas');
+      const ctx = canvas.getContext('2d');
+      captchaCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#f8f9fa";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw lines for extra obfuscation
+      for (let i = 0; i < 3; i++) {
+        ctx.strokeStyle = "#adb5bd";
+        ctx.beginPath();
+        ctx.moveTo(Math.random() * 150, Math.random() * 50);
+        ctx.lineTo(Math.random() * 150, Math.random() * 50);
+        ctx.stroke();
+      }
+
+      ctx.font = "24px Arial";
+      ctx.fillStyle = "#343a40";
+      ctx.fillText(captchaCode, 25, 35);
+
+      // Hide previous error message
+      document.getElementById('captchaError').style.display = 'none';
+    }
+
+    document.getElementById('captchaForm').addEventListener('submit', function (e) {
+      const input = document.getElementById('captchaInput').value.toUpperCase();
+      if (input !== captchaCode) {
+        e.preventDefault(); // Prevent form from submitting
+        document.getElementById('captchaError').style.display = 'block'; // Show error
+      }
+    });
+
+    // Load CAPTCHA when page loads (but not on submit)
+    window.onload = generateCaptcha;
+  </script>
+
+</body>
+</html>

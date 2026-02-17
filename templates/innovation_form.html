@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation Award Form</title>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+.container {
+    width: 60%;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #5b9bd5;
+    margin-bottom: 30px;
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 16px;
+    margin-bottom: 5px;
+    display: block;
+    color: #555;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #5b9bd5;
+    background-color: #eaf4ff;
+}
+
+/* Submit button */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #5b9bd5;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #4a8ab6;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+}
+
+    </style>
+     <!-- Link to external CSS file -->
+</head>
+<body>
+    <div class="container">
+        <h1>Innovation Award Form</h1>
+        <form method="POST" action="{% url 'innovation_form' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="title_innovation">Title of the Innovation:</label>
+                <input type="text" id="title_innovation" name="title_innovation" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name_of_awardee">Name of Awardee:</label>
+                <input type="text" id="name_of_awardee" name="name_of_awardee" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="awarding_agency">Awarding Agency:</label>
+                <input type="text" id="awarding_agency" name="awarding_agency" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="year_of_award">Year of Award:</label>
+                <input type="number" id="year_of_award" name="year_of_award" min="1900" max="2099" step="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category:</label>
+                <select id="category" name="category" required>
+                    <option value="institution">Institution</option>
+                    <option value="teacher">Teacher</option>
+                    <option value="research">Research Scholar</option>
+                    <option value="student">Student</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

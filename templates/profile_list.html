@@ -1,0 +1,12 @@
+<!-- profile_list.html -->
+
+<h1>Profile List</h1>
+<ul>
+    {% for profile in profiles %}
+        <li>
+            <strong>{{ profile.name }}</strong><br>
+            Date of Birth: {{ profile.date_of_birth }}<br>
+            File Path: <a href="{{ profile.file.url }}">Download File</a><br>
+        </li>
+    {% endfor %}
+</ul>

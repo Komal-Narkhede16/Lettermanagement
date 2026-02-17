@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incoming Letter</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Navigation Menu */
+        nav {
+            background-color: #5b9bd5;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 0;
+        }
+
+        .menu li {
+            margin: 0 20px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 20px;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu a:hover {
+            background-color: #4a8ab6;
+        }
+
+        .container {
+            width: 60%;
+            margin: 50px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b9bd5;
+            margin-bottom: 30px;
+        }
+
+        /* Form styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 16px;
+            margin-bottom: 5px;
+            display: block;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #5b9bd5;
+            background-color: #eaf4ff;
+        }
+
+        /* Submit button */
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #5b9bd5;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #4a8ab6;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+            }
+
+            .menu {
+                flex-direction: column;
+            }
+
+            .menu li {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul class="menu">
+            <li><a href="{% url 'home' %}"> Add Home</a></li> 
+            <li><a href="{% url 'incomingletter' %}">Add Incoming Letter</a></li>
+            <li><a href="{% url 'outgoiningletter' %}">Add Outgoing Letter</a></li>
+            <li><a href="{% url 'search' %}">Search Incoming Letter</a></li>
+            <li><a href="{% url 'searchO' %}">Search Outgoing Letter</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h1>Incoming Letter</h1>
+        <form method="POST" action="{% url 'incomingletter' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="dateL">Date:</label>
+                <input type="date" id="dateL" name="dateL" required>
+            </div>
+
+            <div class="form-group">
+                <label for="particular">Particular:</label>
+                <input type="text" id="particular" name="particular" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="address">Address To:</label>
+                <input type="text" id="address" name="address" maxlength="500" required>
+            </div>
+
+            <div class="form-group">
+                <label for="action">Action:</label>
+                <input type="text" id="action" name="action" maxlength="500" required>
+            </div>
+
+            <div class="form-group">
+                <label for="remark">Remark:</label>
+                <input type="text" id="remark" name="remark" maxlength="500" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

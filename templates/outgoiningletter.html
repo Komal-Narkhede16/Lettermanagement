@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outgoing Letter</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        /* Navigation Styling */
+        nav {
+            background-color: #5b9bd5;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .menu li a {
+            color: white;
+            text-decoration: none;
+            font-size: 25px;
+            padding: 8px 16px;
+            transition: background 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .menu li a:hover {
+            background-color: pink;
+        }
+
+        .container {
+            width: 60%;
+            margin: 0 auto 50px auto;
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #5b9bd5;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 16px;
+            margin-bottom: 5px;
+            display: block;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #5b9bd5;
+            background-color: #eaf4ff;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #5b9bd5;
+            color: white;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background-color: #4a8ab6;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 90%;
+            }
+
+            .menu {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .menu li {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="{% url 'home' %}"> Add Home</a></li> 
+            <li><a href="{% url 'incomingletter' %}">Add Incoming Letter</a></li>
+            <li><a href="{% url 'outgoiningletter' %}">Add Outgoing Letter</a></li>
+            <li><a href="{% url 'search' %}">Search Incoming Letter</a></li>
+            <li><a href="{% url 'searchO' %}">Search Outgoing Letter</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Outgoing Letter</h1>
+        <form method="POST" action="{% url 'outgoiningletter' %}">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="dateO">Date:</label>
+                <input type="date" id="dateO" name="dateO" required>
+            </div>
+
+            <div class="form-group">
+                <label for="particularO">Particular:</label>
+                <input type="text" id="particularO" name="particularO" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sender">Sender:</label>
+                <input type="text" id="sender" name="sender" maxlength="500" required>
+            </div>
+
+            <div class="form-group">
+                <label for="location">Where:</label>
+                <input type="text" id="location" name="location" maxlength="500" required>
+            </div>
+
+            <div class="form-group">
+                <label for="remarkO">Remark:</label>
+                <input type="text" id="remarkO" name="remarkO" maxlength="500" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

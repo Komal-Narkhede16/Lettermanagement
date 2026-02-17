@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Field Projects/Research Projects/Internships Form</title>
+    <style>
+        /* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Form container styling */
+.form-container {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 350px;
+}
+
+/* Heading style */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 1.6em;
+    color: #333;
+}
+
+/* Form group styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Label styling */
+label {
+    display: block;
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+/* Input field styling */
+input[type="text"],
+input[type="url"] {
+    width: 100%;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    margin-bottom: 5px;
+}
+
+input[type="text"]:focus, input[type="url"]:focus {
+    outline-color: #4CAF50;
+}
+
+/* Additional small text styling */
+small {
+    font-size: 12px;
+    color: #777;
+}
+
+/* Submit button styling */
+.submit-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #45a049;
+}
+
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Field Projects/Research Projects/Internships Form</h2>
+        <form action="{% url 'Field_project_internship_form' %}" method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="program_name">Program Name:</label>
+                <input type="text" id="program_name" name="program_name" maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+                <label for="program_code">Program Code:</label>
+                <input type="text" id="program_code" name="program_code" maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+                <label for="list_of_students">List of Students:</label>
+                <input type="text" id="list_of_students" name="list_of_students" maxlength="50" required>
+                <small>Enter the list of students undertaking field projects/research projects/internships</small>
+            </div>
+
+            <div class="form-group">
+                <label for="link">Link to Relevant Document:</label>
+                <input type="url" id="link" name="link" maxlength="50" required>
+                <small>Provide the link to the relevant document</small>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

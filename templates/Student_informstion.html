@@ -1,0 +1,19 @@
+<html>
+    <head>
+        <title>
+            Student information
+        </title>
+    </head>
+    <body>
+        <form method="POST" action="{% url 'add_student_course' %}">
+            {% csrf_token %}
+            <label for="student_name">Student Name:</label>
+            <input type="text" name="student_name" required>
+            
+            <label for="student_course">Student Course:</label>
+            <input type="text" name="student_course" required>
+        
+            <button type="submit">Submit</button>
+        </form>
+    </body>
+    </html>

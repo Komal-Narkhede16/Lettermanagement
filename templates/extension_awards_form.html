@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Award Form</title>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+.container {
+    width: 60%;
+    margin: 50px auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #4a90e2;
+    margin-bottom: 30px;
+}
+
+/* Form styling */
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 16px;
+    margin-bottom: 5px;
+    display: block;
+    color: #555;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield; /* Hide up/down arrows in number input */
+}
+
+input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    background-color: #eaf4ff;
+}
+
+/* Submit button */
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #4a90e2;
+    color: white;
+    font-size: 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #357ab7;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .container {
+        width: 90%;
+    }
+}
+
+    </style>
+    {% load static %} <!-- Load static files -->
+     
+</head>
+<body>
+    <div class="container">
+        <h1>Extension Activity Award Form</h1>
+        <form method="POST" action="{% url 'extension_awards_form' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="name_of_activity">Name of the Activity:</label>
+                <input type="text" id="name_of_activity" name="name_of_activity" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name_of_award">Name of Award / Recognition:</label>
+                <input type="text" id="name_of_award" name="name_of_award" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="name_awarding">Name of Awarding Government / Government Recognized Bodies:</label>
+                <input type="text" id="name_awarding" name="name_awarding" maxlength="255" required>
+            </div>
+
+            <div class="form-group">
+                <label for="year_award">Year of Award:</label>
+                <input type="number" id="year_award" name="year_award" min="1900" max="2099" step="1" required>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

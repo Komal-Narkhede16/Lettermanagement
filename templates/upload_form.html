@@ -1,0 +1,29 @@
+<!-- upload_form.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Upload Form</title>
+</head>
+<body>
+
+<h2>Upload Your Profile</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <label for="name"> Name </label>
+    <input type="text" id="name" name="name" value="{{ form.name.value }}" required>
+    
+    <label for="dateofbirth"> Date of Birth </label>
+    <input type="date" id="dateofbirth" name="dateofbirth" value="{{ form.date_of_birth.value }}" required>
+    
+    <label for="file">Select file</label>
+    <input type="file" id="fileInput" name="file" required>
+    
+    <button type="submit">Submit</button>
+</form>
+
+</body>
+</html>
